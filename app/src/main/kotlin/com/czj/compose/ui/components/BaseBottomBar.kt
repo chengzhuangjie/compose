@@ -42,6 +42,6 @@ fun BaseBottomBar(
         selectedIndex = selectedIndex,
         onSelect = { onSelect(it) },
         modifier = modifier.padding(horizontal = 10.dp),
-        backdrop = null  // 如果报类型错误，看下面
+        backdrop = null
     )
 }

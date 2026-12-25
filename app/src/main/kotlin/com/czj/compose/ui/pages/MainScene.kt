@@ -28,7 +28,6 @@ fun MainScene() {
             Tab(tab = "settings", eager = false) {}
         }
 
-        // 底部导航栏，贴底居中
         BaseBottomBar(
             selectedIndex = when (selectedTab) {
                 "home" -> 0
