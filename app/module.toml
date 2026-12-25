@@ -44,7 +44,7 @@ java = ["src/test/java", "src/test/kotlin"]
 resources = ["src/test/resources"]
 
 [dependencies]
-implementation = ["kotlin-stdlib", "androidx.activity:activity-compose:1.13.0", "androidx.compose.ui:ui-tooling-preview:1.11.2", "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06", "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06", "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06", "io.github.zj565061763.kmp:compose-tab-container:1.0.0", "top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc06"]
+implementation = ["kotlin-stdlib", "androidx.activity:activity-compose:1.13.0", "androidx.compose.ui:ui-tooling-preview:1.11.2", "top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06", "top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06", "top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06", "io.github.zj565061763.kmp:compose-tab-container:1.0.0", "top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc06", "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0"]
 
 [android]
 namespace = "com.czj.compose"

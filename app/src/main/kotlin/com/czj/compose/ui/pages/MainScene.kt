@@ -8,6 +8,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.czj.compose.ui.components.BaseBottomBar
+import com.czj.compose.ui.components.LoadState
 import com.czj.compose.ui.pages.HomePage
 import com.czj.compose.ui.theme.AppTheme
 import com.sd.lib.kmp.compose_tab_container.TabContainer
@@ -24,8 +25,9 @@ fun MainScene() {
             .fillMaxSize()
         ) {
             Tab(tab = "home", eager = false) { HomePage() }
-            Tab(tab = "profile", eager = false) {}
+            Tab(tab = "profile", eager = false) {LoadState()}
             Tab(tab = "settings", eager = false) {}
+            Tab(tab = "mine", eager = false) {}
         }
 
         BaseBottomBar(
@@ -33,6 +35,7 @@ fun MainScene() {
                 "home" -> 0
                 "profile" -> 1
                 "settings" -> 2
+                "mine" -> 3
                 else -> 0
             },
             onSelect = { index ->
@@ -40,6 +43,7 @@ fun MainScene() {
                     0 -> "home"
                     1 -> "profile"
                     2 -> "settings"
+                    3 -> "mine"
                     else -> "home"
                 }
             },
