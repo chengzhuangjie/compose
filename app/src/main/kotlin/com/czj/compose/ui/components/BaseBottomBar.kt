@@ -7,6 +7,7 @@ import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
 import top.yukonga.miuix.kmp.glass.GlassNavigationItem
 import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Contacts
 import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
 import top.yukonga.miuix.kmp.icon.symbol.Settings
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
@@ -18,29 +19,19 @@ fun BaseBottomBar(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val weight = SymbolWeights.Regular
+    // 这里只定义按钮的外观。哪个页面正在显示，由 MainScene 统一管理。
     val items = listOf(
-        GlassNavigationItem(
-            icon = MiuixIcons.Symbol.HomeScreen.toImageVector(SymbolWeights.Regular),
-            label = "首页"
-        ),
-        GlassNavigationItem(
-            icon = MiuixIcons.Symbol.Settings.toImageVector(SymbolWeights.Regular),
-            label = "设置"
-        ),
-        GlassNavigationItem(
-            icon = MiuixIcons.Symbol.Settings.toImageVector(SymbolWeights.Regular),
-            label = "设置"
-        ),
-        GlassNavigationItem(
-            icon = MiuixIcons.Symbol.Settings.toImageVector(SymbolWeights.Regular),
-            label = "设置"
-        )
+        GlassNavigationItem(icon = MiuixIcons.Symbol.HomeScreen.toImageVector(weight), label = "首页"),
+        GlassNavigationItem(icon = MiuixIcons.Symbol.Contacts.toImageVector(weight), label = "联系人"),
+        GlassNavigationItem(icon = MiuixIcons.Symbol.Settings.toImageVector(weight), label = "设置"),
+        GlassNavigationItem(icon = MiuixIcons.Symbol.Contacts.toImageVector(weight), label = "我的")
     )
-
     GlassNavigationBar(
         items = items,
         selectedIndex = selectedIndex,
-        onSelect = { onSelect(it) },
+        // 用户点击时，导航栏把按钮下标传给 MainScene 的 onSelect。
+        onSelect = { index -> onSelect(index) },
         modifier = modifier.padding(horizontal = 10.dp),
         backdrop = null
     )
